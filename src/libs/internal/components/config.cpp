@@ -52,7 +52,7 @@ int internal::components::conf::sscv_config_man(
                   while (std::getline(fp, l)) {
                     if (auto filter_pos = l.find('#'); filter_pos != std::string::npos)
                     { l.erase(filter_pos); }
-                                        auto pos = l.find(':');
+                    auto pos = l.find(':');
                     if (pos == std::string::npos)
                     { continue; }
                     std::string parsed_key = l.substr(0, pos);
