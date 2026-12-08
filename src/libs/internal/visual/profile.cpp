@@ -8,10 +8,10 @@
 #include <iostream>
 
 namespace internal::visual::profile {
-  static internal::components::steamcli_t steamcli;
-  static internal::components::steamdt_player_summaries user_data;
-  static internal::graphics::image                      user_image;
-  static std::string                                    user_stat;
+  static internal::components::steamcurl::steamcli_t        steamcli;
+  static internal::components::steamcurl::player_summaries  user_data;
+  static internal::graphics::image                          user_image;
+  static std::string                                        user_stat;
   static bool initialized { false };
   static bool fetched     { false };
 }
@@ -26,7 +26,7 @@ static bool profile_fetch(void) {
     internal::visual::profile::steamcli.get_authid()
   );
 
-  internal::visual::profile::user_data = internal::visual::profile::steamcli.player_summaries(
+  internal::visual::profile::user_data = internal::visual::profile::steamcli.get_player_summaries(
   internal::visual::profile::steamcli.get_authid().c_str());
   if (internal::visual::profile::user_data.communityvisibilitystate != -1) {
     switch (internal::visual::profile::user_data.personastate) {
@@ -45,8 +45,7 @@ static bool profile_fetch(void) {
       32, 32
     );
     return true;
-  }
-  return false;
+  } return false;
 }
 
 void internal::visual::profile::render(void) {

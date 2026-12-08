@@ -85,7 +85,7 @@ int internal::components::conf::sscv_config_man(
 }
 
 int internal::components::conf::sscv_config_init() {
-#ifndef _WIN32
+#ifndef _WIN32 // [[ yet on windows suppose it would save within same dir as sscv
   if ((env_conf == nullptr || env_conf[0] == '\0') && 
      (env_home == nullptr || env_home[0] == '\0')) {
     std::cout << "[[SSCV_ERR >> dir HOME unset in env" << std::endl;
@@ -99,9 +99,6 @@ int internal::components::conf::sscv_config_init() {
   if (fs::is_regular_file(path_sscv/"sscv.conf")) { 
     return sscv_config_man(READ_ALL); 
   }
-
-#else
-
 #endif
   std::cout << "[[SSCV >> generating new configuration file" << std::endl;
   return sscv_config_man(WRITE_ALL);
