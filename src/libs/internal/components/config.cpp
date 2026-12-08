@@ -1,5 +1,6 @@
 #include <components/config.h>
 #include <filesystem>
+#include <algorithm>
 #include <iostream>
 #include <fstream>
 #include <format>
@@ -40,23 +41,26 @@ int internal::components::conf::sscv_config_man(
   
   switch (mode) {
     case READ: case READ_ALL:  {
-                  std::vector<char> filtered = {
-                    '#', '\t', ' '
-                  };
                   std::string l;
                   while (std::getline(fp, l)) {
+                    if (auto filter_pos = l.find('#'); filter_pos != std::string::npos)
+                    { l.erase(filter_pos); }
+                    auto strtrim = [](std::string &s) {
+                      size_t ch_start = s.find_first_not_of(" \t\r\n");
+                      size_t ch_end   = s.find_last_not_of (" \t\r\n");
+                      if (ch_start == std::string::npos) 
+                      { s.clear(); return; }
+                      s = s.substr(ch_start, ch_end - ch_start + 1);
+                    };
                     auto pos = l.find(':');
                     if (pos == std::string::npos)
-                      continue;
+                    { continue; }
                     std::string parsed_key = l.substr(0, pos);
                     std::string parsed_val = l.substr(pos + 1);
-                    if (!parsed_val.empty() && parsed_val[0] == ' ') {
-                      for (char ch : filtered) {
-                        if  (parsed_val[0] == ch) {
-                          parsed_val.erase(0, 1);
-                        }
-                      }
-                    }
+                    strtrim(parsed_key);
+                    strtrim(parsed_val);
+                    if (parsed_key.empty() || parsed_val.empty())
+                    { continue; }
                     if (mode == READ_ALL)
                       sscv_config_map[parsed_key] = parsed_val;
                     if (mode == READ && parsed_key == key) {
