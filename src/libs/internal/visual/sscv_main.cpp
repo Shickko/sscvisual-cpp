@@ -1,6 +1,10 @@
 #include <graphics/glfw_window.h>
+#include <components/config.h>
 #include <visual/sscv_main.h>
 #include <visual/profile.h>
+#include <visual/menu.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui_impl_glfw.h>
 #include <imgui.h>
 #include <iostream>
 #include <string>
@@ -15,11 +19,31 @@ static void sscv_main_draw(const char* winstr) {
     ImGuiWindowFlags_NoCollapse |
     ImGuiWindowFlags_NoBringToFrontOnFocus
   );
+  internal::visual::menu::render();
   internal::visual::profile::render();
   ImGui::End();
 }
 
-void internal::visual::sscv_main_init(void) {
+bool internal::visual::sscv_main_init(void) {
+  if (internal::graphics::glfw_window_get() == nullptr) 
+  { return false; }
+  GLFWwindow* window = internal::graphics::glfw_window_get();
+  IMGUI_CHECKVERSION();
+  ImGui::CreateContext();
+  ImGui::StyleColorsDark();
+  ImGuiIO& io = ImGui::GetIO();
+  io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+  ImGui_ImplGlfw_InitForOpenGL(window, true);
+  ImGui_ImplOpenGL3_Init(internal::graphics::glsl_version_get());
+
+  if (internal::components::conf::sscv_config_init() != SSCVCONF_SUCCESS) {
+    std::cout << "[[SSCV >> initialization failed, exitting." << std::endl;
+    return false;
+  }
+  return true;
+}
+
+void internal::visual::sscv_main(void) {
   internal::graphics::glfw_window_properties_t
   glfw_window_properties =
     internal::graphics::glfw_window_export_properties();

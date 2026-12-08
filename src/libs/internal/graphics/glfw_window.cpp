@@ -3,6 +3,7 @@
 
 namespace internal::graphics {
   static glfw_window_properties_t glfw_window_properties = {
+    glfw_window_properties.window = nullptr,
     glfw_window_properties.window_display_width = 800,
     glfw_window_properties.window_display_height = 600
   };
@@ -14,6 +15,7 @@ namespace internal::graphics {
   }
 }
 
+
 internal::graphics::glfw_window_properties_t 
 internal::graphics::glfw_window_export_properties(void) {
   return internal::graphics::glfw_window_properties;
@@ -21,6 +23,10 @@ internal::graphics::glfw_window_export_properties(void) {
 
 const char* internal::graphics::glsl_version_get(void) {
   return glsl_version;
+}
+
+GLFWwindow* internal::graphics::glfw_window_get(void) {
+  return glfw_window_properties.window;
 }
 
 GLFWwindow* internal::graphics::glfw_window_create(void) {
@@ -49,15 +55,17 @@ GLFWwindow* internal::graphics::glfw_window_create(void) {
     NULL, NULL
   );
   if (window == NULL) { return NULL; }
+  glfw_window_properties.window = window;
   glfwMakeContextCurrent(window);
   glfwSwapInterval(1);
   return window;
 }
 
-void internal::graphics::glfw_window_destroy(GLFWwindow *window) {
-  glfwDestroyWindow(window);
-  glfwTerminate();
-}
+void internal::graphics::glfw_window_close(GLFWwindow *window) 
+{ glfwSetWindowShouldClose(window, GLFW_TRUE); }
+
+void internal::graphics::glfw_window_destroy(GLFWwindow *window) 
+{ glfwDestroyWindow(window); glfwTerminate(); glfw_window_properties.window = nullptr; }
 
 void internal::graphics::glfw_window_refresh(GLFWwindow *window, ImVec4 color) {
   glfwGetFramebufferSize(window, 

@@ -5,6 +5,7 @@
 
 namespace internal::graphics {
   struct glfw_window_properties_t {
+    GLFWwindow* window;
     int window_display_width;
     int window_display_height;
   };
@@ -12,8 +13,9 @@ namespace internal::graphics {
   glfw_window_export_properties(void);
 
   const char* glsl_version_get(void);
+  GLFWwindow* glfw_window_get(void);
   GLFWwindow* glfw_window_create(void);
-
+  void glfw_window_close(GLFWwindow* window);
   void glfw_window_destroy(GLFWwindow* window);
   void glfw_window_refresh(GLFWwindow* window, ImVec4 color);
 }
