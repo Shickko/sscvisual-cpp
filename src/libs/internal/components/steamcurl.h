@@ -1,11 +1,12 @@
 #ifndef INTERNAL_H_COMP_STEAMCURL
 #define INTERNAL_H_COMP_STEAMCURL
+#define FETCH_OK (200)
 #include <string>
 #include <vector>
 #include <ctime>
 
-namespace internal::components {
-  struct steamdt_player_summaries {
+namespace internal::components::steamcurl {
+  struct player_summaries {
     std::string steamid;
     std::string primaryclanid;
     std::string loccountrycode;
@@ -16,33 +17,33 @@ namespace internal::components {
     time_t lastlogoff { 0 };
     time_t timecreated { 0 };
   };
-  struct steamdt_player_friend {
+  struct player_friend {
     std::string steamid;
     std::string relationship;
     long friend_since { 0 };
   };
-
-  typedef std::vector<steamdt_player_summaries> 
-    steamdt_player_summaries_arr;
-  typedef std::vector<steamdt_player_friend>    
-    steamdt_player_friends;
-
+  typedef std::vector<player_summaries>
+    player_summaries_list;
+  typedef std::vector<player_friend>
+    player_friend_list;
   class steamcli_t {
     private:
       std::string authkey_;
       std::string authid_;
     public:
+      // [[Constructors
       steamcli_t();
       steamcli_t(std::string authkey, std::string authid);
-      steamdt_player_summaries player_summaries(const char* steamid);
-      steamdt_player_summaries_arr players_summaries(const char* steamids);
-      steamdt_player_friends player_friendlist(const char* steamid);
-
-      std::string player_vanityurl(const char* vanity);
-
+      // [[Access
+      void set_authkey(std::string authkey);
+      void set_authid (std::string authid);
+      void set(std::string authkey, std::string authid);
       std::string get_authkey();
       std::string get_authid();
-      void set(std::string authkey, std::string authid);
+      // [[Methods
+      player_summaries      get_player_summaries(const char* steamid);
+      player_summaries_list get_player_summaries_list(const char* steamids);
+      player_friend_list    get_player_friend_list(const char* steamid);
   };
 }
 #endif
