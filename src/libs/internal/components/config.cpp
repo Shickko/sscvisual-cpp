@@ -91,7 +91,7 @@ int internal::components::conf::sscv_config_man(
 int internal::components::conf::sscv_config_init() {
 #ifndef _WIN32 // [[ yet on windows suppose it would save within same dir as sscv
   if ((env_conf == nullptr || env_conf[0] == '\0') && 
-     (env_home == nullptr || env_home[0] == '\0')) {
+      (env_home == nullptr || env_home[0] == '\0')) {
     std::cout << "[[SSCV_ERR >> dir HOME unset in env" << std::endl;
     return SSCVCONF_FAILURE;
   }

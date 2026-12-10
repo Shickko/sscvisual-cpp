@@ -1,8 +1,8 @@
 #include <graphics/glfw_window.h>
 #include <components/config.h>
-#include <visual/sscv_main.h>
 #include <visual/profile.h>
 #include <visual/menu.h>
+#include <visual/main.h>
 #include <imgui_impl_opengl3.h>
 #include <imgui_impl_glfw.h>
 #include <imgui.h>
