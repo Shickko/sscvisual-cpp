@@ -7,14 +7,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(OpenSSL REQUIRED)
+find_package(nlohmann_json REQUIRED)
 
 add_library(internal)
 add_library(imgui STATIC)
-add_library(nlohmann_json INTERFACE)
+#add_library(nlohmann_json INTERFACE)
 
 file(GLOB_RECURSE fp_internal "src/libs/internal/*.cpp")
 file(GLOB_RECURSE fp_imgui "src/libs/imgui/*.cpp")
-file(GLOB_RECURSE fp_json "src/libs/nlohmann/*.hpp")
 
 #[[ INTERNAL ]]#
 target_include_directories(internal
@@ -27,10 +27,10 @@ target_link_libraries(internal
     PUBLIC
       imgui
       glfw
+      nlohmann_json
       OpenGL::GL
       OpenSSL::SSL
       OpenSSL::Crypto
-      nlohmann_json
 )
 target_sources(internal PRIVATE ${fp_internal})
 #[[ LIB IMGUI ]]#
@@ -45,11 +45,6 @@ target_link_libraries(imgui PUBLIC
     OpenGL::GL
 )
 target_sources(imgui PRIVATE ${fp_imgui})
-#[[ NLOHMANN JSON ]]#
-target_include_directories(nlohmann_json
-  INTERFACE
-    "src/libs/nlohmann"
-)
 #[[ Main ]]#
 add_executable(${PROJECT_NAME})
 
