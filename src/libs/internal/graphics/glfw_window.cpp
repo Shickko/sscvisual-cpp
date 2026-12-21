@@ -2,36 +2,19 @@
 #include <cstdio>
 
 namespace internal::graphics {
-  static glfw_window_properties_t glfw_window_properties = {
-    glfw_window_properties.window = nullptr,
-    glfw_window_properties.window_display_width = 800,
-    glfw_window_properties.window_display_height = 600
-  };
   static const char* glsl_version;
-  static const char* sscv_window_name_str = 
-    "SSCV Local ImGui Client";
   static void glfw_error_callback(int err, const char* desc) { 
     fprintf(stderr, "[GLFW] Error %d: %s\n", err, desc); 
   }
-}
-
-
-internal::graphics::glfw_window_properties_t 
-internal::graphics::glfw_window_export_properties(void) {
-  return internal::graphics::glfw_window_properties;
 }
 
 const char* internal::graphics::glsl_version_get(void) {
   return glsl_version;
 }
 
-GLFWwindow* internal::graphics::glfw_window_get(void) {
-  return glfw_window_properties.window;
-}
-
-GLFWwindow* internal::graphics::glfw_window_create(void) {
+bool internal::graphics::glfw_window_create(glfw_window_t& win_s) {
   glfwSetErrorCallback(internal::graphics::glfw_error_callback);
-  if (!glfwInit()) { return NULL; }
+  if (!glfwInit()) { return false; }
 #if defined(IMGUI_IMPL_OPENGL_ES2)
   glsl_version = "#version 100";
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
@@ -49,33 +32,35 @@ GLFWwindow* internal::graphics::glfw_window_create(void) {
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
 #endif
   GLFWwindow* window = glfwCreateWindow(
-    glfw_window_properties.window_display_width,
-    glfw_window_properties.window_display_height,
-    internal::graphics::sscv_window_name_str, 
+    win_s.window_display_width,
+    win_s.window_display_height,
+    win_s.window_title.c_str(),
     NULL, NULL
   );
-  if (window == NULL) { return NULL; }
-  glfw_window_properties.window = window;
+  if (window == NULL) { return false; }
+  win_s.window_data = window;
   glfwMakeContextCurrent(window);
   glfwSwapInterval(1);
-  return window;
+  
+  return true;
 }
 
-void internal::graphics::glfw_window_close(GLFWwindow *window) 
-{ glfwSetWindowShouldClose(window, GLFW_TRUE); }
+void internal::graphics::glfw_window_close(glfw_window_t& win_s) 
+{ glfwSetWindowShouldClose(win_s.window_data, GLFW_TRUE); }
 
-void internal::graphics::glfw_window_destroy(GLFWwindow *window) 
-{ glfwDestroyWindow(window); glfwTerminate(); glfw_window_properties.window = nullptr; }
+void internal::graphics::glfw_window_destroy(glfw_window_t& win_s) 
+{ glfwDestroyWindow(win_s.window_data); glfwTerminate(); win_s.window_data = nullptr; }
 
-void internal::graphics::glfw_window_refresh(GLFWwindow *window, ImVec4 color) {
-  glfwGetFramebufferSize(window, 
-    &glfw_window_properties.window_display_width,
-    &glfw_window_properties.window_display_height
+void internal::graphics::glfw_window_refresh(glfw_window_t& win_s, ImVec4 color) {
+  glfwGetFramebufferSize(
+    win_s.window_data, 
+    &win_s.window_display_width,
+    &win_s.window_display_height
   );
   glViewport(
     0, 0, 
-    glfw_window_properties.window_display_width,
-    glfw_window_properties.window_display_height
+    win_s.window_display_width,
+    win_s.window_display_height
   );
   glClearColor(
     color.x * color.w,

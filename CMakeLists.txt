@@ -14,14 +14,14 @@ add_library(imgui STATIC)
 #add_library(nlohmann_json INTERFACE)
 
 file(GLOB_RECURSE fp_internal "src/libs/internal/*.cpp")
-file(GLOB_RECURSE fp_imgui "src/libs/imgui/*.cpp")
+file(GLOB_RECURSE fp_imgui "src/libs/external/imgui/*.cpp")
 
 #[[ INTERNAL ]]#
 target_include_directories(internal
   PUBLIC
-    "src/libs/internal"     # INTERNAL
-    "src/libs/cpp-httplib"  # CPP-HTTPLIB
-    "src/libs/stb_image"    # STB-IMAGE
+    "src/libs/internal"               # INTERNAL
+    "src/libs/external/cpp-httplib"   # CPP-HTTPLIB
+    "src/libs/external/stb_image"     # STB-IMAGE
 )
 target_link_libraries(internal 
     PUBLIC
@@ -36,8 +36,8 @@ target_sources(internal PRIVATE ${fp_internal})
 #[[ LIB IMGUI ]]#
 target_include_directories(imgui
   PUBLIC
-  "src/libs/imgui"
-  "src/libs/imgui/backends"
+  "src/libs/external/imgui"
+  "src/libs/external/imgui/backends"
 )
 
 target_link_libraries(imgui PUBLIC 

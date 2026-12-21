@@ -10,25 +10,36 @@
 #include <iostream>
 
 int main(int argc, char* argv[]) {
-  GLFWwindow* window = internal::graphics::glfw_window_create();
-  bool sscv_status   = internal::visual::sscv_main_init();
-  if (window == NULL || !sscv_status)
-    return 1;
-  while (!glfwWindowShouldClose(window)) {
+  internal::graphics::glfw_window_t win_s = {
+    .window_display_width  = 600,
+    .window_display_height = 800,
+    .window_title = "SSCVInject"
+  };
+
+  bool glfw_status = internal::graphics::glfw_window_create(win_s);
+  std::cout << std::endl;
+  if (!glfw_status) { 
+    return 1; 
+  }
+
+  internal::visual::Visual WinMain(win_s);
+
+  while (!glfwWindowShouldClose(win_s.window_data)) {
     glfwPollEvents();
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
-    internal::visual::sscv_main();
+    WinMain.Update();
     ImGui::Render();
-    internal::graphics::glfw_window_refresh(window, ImVec4());
+    internal::graphics::glfw_window_refresh(win_s, ImVec4());
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-    glfwSwapBuffers(window);
+    glfwSwapBuffers(win_s.window_data);
   }
+
   ImGui_ImplOpenGL3_Shutdown();
   ImGui_ImplGlfw_Shutdown();
   ImGui::DestroyContext();
-  internal::graphics::glfw_window_destroy(window);
+  internal::graphics::glfw_window_destroy(win_s);
   std::cout << "[[SSCV >> session end >> shutdown called" << std::endl;
   return 0;
 }

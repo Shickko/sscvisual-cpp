@@ -35,9 +35,9 @@ namespace internal::components::steamcurl {
       steamcli_t();
       steamcli_t(std::string authkey, std::string authid);
       // [[Access
+      void set(std::string authkey, std::string authid);
       void set_authkey(std::string authkey);
       void set_authid (std::string authid);
-      void set(std::string authkey, std::string authid);
       std::string get_authkey();
       std::string get_authid();
       // [[Methods

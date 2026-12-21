@@ -30,12 +30,12 @@ static bool profile_fetch(void) {
   internal::visual::profile::steamcli.get_authid().c_str());
   if (internal::visual::profile::user_data.communityvisibilitystate != -1) {
     switch (internal::visual::profile::user_data.personastate) {
-      default : { internal::visual::profile::user_stat = "[UNKNOWN]"; break; }
-      case (0): { internal::visual::profile::user_stat = "[Offline]"; break; }
-      case (1): { internal::visual::profile::user_stat = "[Online]";  break; }
-      case (2): { internal::visual::profile::user_stat = "[Busy]";    break; }
-      case (3): { internal::visual::profile::user_stat = "[Away]";    break; }
-      case (4): { internal::visual::profile::user_stat = "[Snooze]";  break; }
+      default : { internal::visual::profile::user_stat = "UNKNOWN"; break; }
+      case (0): { internal::visual::profile::user_stat = "Offline"; break; }
+      case (1): { internal::visual::profile::user_stat = "Online";  break; }
+      case (2): { internal::visual::profile::user_stat = "Busy";    break; }
+      case (3): { internal::visual::profile::user_stat = "Away";    break; }
+      case (4): { internal::visual::profile::user_stat = "Snooze";  break; }
     };
     internal::visual::profile::user_image.create_image(
       std::format(
@@ -63,7 +63,7 @@ void internal::visual::profile::render(void) {
       ImGui::TableSetupColumn("Avatar", ImGuiTableColumnFlags_WidthFixed);
       ImGui::TableNextRow();
       ImGui::TableSetColumnIndex(0);
-      ImGui::Text(user_data.personaname.c_str()); ImGui::SameLine(); ImGui::Text(user_stat.c_str());
+      ImGui::Text("%s[%s]", user_data.personaname.c_str(), user_stat.c_str());
       ImGui::Text("Time of Creation: \n%s", std::ctime(&user_data.timecreated));
       if (user_data.lastlogoff != -1) {
         ImGui::Text("Last Log Off: \n%s", std::ctime(&user_data.lastlogoff));

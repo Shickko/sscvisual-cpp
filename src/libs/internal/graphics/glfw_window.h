@@ -2,22 +2,22 @@
 #define INTERNAL_H_GRAPHICS_GLFW_WIN
 #include <GLFW/glfw3.h>
 #include <imgui.h>
+#include <string>
 
 namespace internal::graphics {
-  struct glfw_window_properties_t {
-    GLFWwindow* window;
+  struct glfw_window_t {
+    bool initialized { false };
     int window_display_width;
     int window_display_height;
+    std::string window_title;
+    GLFWwindow* window_data { nullptr };
   };
-  glfw_window_properties_t
-  glfw_window_export_properties(void);
 
   const char* glsl_version_get(void);
-  GLFWwindow* glfw_window_get(void);
-  GLFWwindow* glfw_window_create(void);
-  void glfw_window_close(GLFWwindow* window);
-  void glfw_window_destroy(GLFWwindow* window);
-  void glfw_window_refresh(GLFWwindow* window, ImVec4 color);
+  bool glfw_window_create(glfw_window_t& win_s);
+  void glfw_window_close(glfw_window_t& win_s);
+  void glfw_window_destroy(glfw_window_t& win_s);
+  void glfw_window_refresh(glfw_window_t& win_s, ImVec4 color);
 }
 
 #endif

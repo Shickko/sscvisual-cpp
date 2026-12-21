@@ -19,7 +19,7 @@ static void avatar_write(std::string url, std::string path) {
   cli.set_follow_location(true);
 
   auto res = cli.Get(tar);
-  if (res && res->status == 200) {
+  if (res && res->status == FETCH_OK) {
     std::ofstream outf(path, std::ios::binary);
     if (outf.is_open()) {
       outf.write(res->body.data(), res->body.size());
@@ -34,7 +34,7 @@ static json fetch(std::string host, std::string end) {
   auto res = cli.Get(end);
 
   if (!res) { std::cout << "[[ERR fetch failure: bad internet" << std::endl; }
-  else if (res->status == 200) {
+  else if (res->status == FETCH_OK) {
     dt = json::parse(res->body, nullptr, false);
     if (dt.is_discarded()) {
       std::cout << "[[ERR fetch failure: json parse failed" << std::endl;
