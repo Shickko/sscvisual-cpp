@@ -11,7 +11,7 @@
 
 internal::visual::Visual::Visual(internal::graphics::glfw_window_t& glfw_window) : win_(glfw_window) {
   if (glfw_window.window_data == nullptr) {
-    throw MAIN_ERR_NO_WINDT;
+    throw internal::visual::MISSING_WINDATA;
   }
   IMGUI_CHECKVERSION();
   ImGui::CreateContext();
@@ -22,7 +22,7 @@ internal::visual::Visual::Visual(internal::graphics::glfw_window_t& glfw_window)
   ImGui_ImplOpenGL3_Init(internal::graphics::glsl_version_get());
 
   if (internal::components::conf::sscv_config_init() != SSCVCONF_SUCCESS) {
-    throw MAIN_ERR_NO_CONF;
+    throw internal::visual::MISSING_CONFIG;
   }
 }
 

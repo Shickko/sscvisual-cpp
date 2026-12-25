@@ -21,13 +21,9 @@ static bool profile_fetch(void) {
     internal::components::conf::sscv_config_read("usr_authkey"),
     internal::components::conf::sscv_config_read("usr_authid")
   );
-  std::cout << std::format("trying to fetch with key {} for user={}\n",
-    internal::visual::profile::steamcli.get_authkey(),
-    internal::visual::profile::steamcli.get_authid()
-  );
-
   internal::visual::profile::user_data = internal::visual::profile::steamcli.get_player_summaries(
   internal::visual::profile::steamcli.get_authid().c_str());
+
   if (internal::visual::profile::user_data.communityvisibilitystate != -1) {
     switch (internal::visual::profile::user_data.personastate) {
       default : { internal::visual::profile::user_stat = "UNKNOWN"; break; }

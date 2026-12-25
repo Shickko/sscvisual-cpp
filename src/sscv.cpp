@@ -21,25 +21,30 @@ int main(int argc, char* argv[]) {
   if (!glfw_status) { 
     return 1; 
   }
+  try {
+    internal::visual::Visual WinMain(win_s);
 
-  internal::visual::Visual WinMain(win_s);
+    while (!glfwWindowShouldClose(win_s.window_data)) {
+      glfwPollEvents();
+      ImGui_ImplOpenGL3_NewFrame();
+      ImGui_ImplGlfw_NewFrame();
+      ImGui::NewFrame();
+      WinMain.Update();
+      ImGui::Render();
+      internal::graphics::glfw_window_refresh(win_s, ImVec4());
+      ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+      glfwSwapBuffers(win_s.window_data);
+    }
 
-  while (!glfwWindowShouldClose(win_s.window_data)) {
-    glfwPollEvents();
-    ImGui_ImplOpenGL3_NewFrame();
-    ImGui_ImplGlfw_NewFrame();
-    ImGui::NewFrame();
-    WinMain.Update();
-    ImGui::Render();
-    internal::graphics::glfw_window_refresh(win_s, ImVec4());
-    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-    glfwSwapBuffers(win_s.window_data);
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
+    internal::graphics::glfw_window_destroy(win_s);
   }
-
-  ImGui_ImplOpenGL3_Shutdown();
-  ImGui_ImplGlfw_Shutdown();
-  ImGui::DestroyContext();
-  internal::graphics::glfw_window_destroy(win_s);
+  catch(internal::visual::Exceptions exp) {
+    std::cerr << "[[SSCV >> session end early with code " << exp << std::endl;
+  }
+  // clean up
   std::cout << "[[SSCV >> session end >> shutdown called" << std::endl;
   return 0;
 }

@@ -1,9 +1,11 @@
 #ifndef INTERNAL_H_VS_MAIN
 #define INTERNAL_H_VS_MAIN
-#define MAIN_ERR_NO_WINDT  (100)
-#define MAIN_ERR_NO_CONF   (101)
 #include <graphics/glfw_window.h>
 namespace internal::visual { 
+  enum Exceptions {
+    MISSING_WINDATA = 100,
+    MISSING_CONFIG  = 101
+  };
   enum VisualObj {
     NONE, VSPROFILE
   };
@@ -14,6 +16,7 @@ namespace internal::visual {
       VisualObj current_view { NONE };
 
       Visual(internal::graphics::glfw_window_t& glfw_window);
+      ~Visual();
       void Draw(void);
       void Update(void); 
       inline internal::graphics::glfw_window_t& GetWindow(void)
